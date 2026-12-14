@@ -1,0 +1,40 @@
+name: Validate plugins
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check tracked JSON and host manifests
+        run: bash scripts/check-manifests.sh
+
+      - name: Validate local Claude manifests
+        run: |
+          for file in .claude-plugin/marketplace.json .claude-plugin/plugin.json plugins/shunt/.claude-plugin/plugin.json; do
+            npx --yes @anthropic-ai/claude-code@2.1.346 plugin validate --strict "$file"
+          done
+
+      - name: Lint shell scripts
+        if: runner.os == 'Linux'
+        run: |
+          shellcheck -x -P SCRIPTDIR --severity=warning scripts/*.sh \
+            plugins/shunt/hooks/check-* plugins/shunt/evals/*.sh \
+            plugins/shunt/scripts/{bulk-read,code-write,lib/*.sh}
+
+      - name: Run Shunt checks without Portal access
+        run: PATH="/bin:$PATH" /bin/bash plugins/shunt/evals/run.sh
