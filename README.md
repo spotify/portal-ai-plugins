@@ -65,6 +65,15 @@ Start a new session and run:
 /skill:setup
 ```
 
+## Connecting to Portal
+
+Setup asks for your **Portal backend URL** and an **instance name**.
+If your organization serves the Portal UI and backend at
+`https://portal.example.com`, use that base URL without a catalog page or
+an API endpoint. If the backend runs separately, use its configured
+`backend.baseUrl` or ask your Portal administrator. The instance name is a
+local label you choose, such as `work`.
+
 ## Workflows
 
 | Workflow | Purpose |
@@ -83,10 +92,10 @@ Start a new session and run:
 
 ## Portal CLI
 
-The workflows invoke the upstream CLI through:
+To see the commands available in the upstream CLI, run
 
 ```bash
-npx @spotify/portal-cli <command>
+npx @spotify/portal-cli --help
 ```
 
 Setup verifies the required `auth`, `actions`, `owner`, `search`, and `service`

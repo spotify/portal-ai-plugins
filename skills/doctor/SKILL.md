@@ -64,6 +64,10 @@ npx @spotify/portal-cli actions list --json
 Treat success as evidence that the CLI can authenticate, reach the selected
 instance, and enumerate the user's available actions. Do not invoke an action.
 
+If `auth show` succeeds but `actions list` reports expired authentication,
+report both results separately. The error alone does not establish token
+expiry. Recommend checking Actions Registry access with the administrator.
+
 ## Report
 
 Return a compact table with these checks:
