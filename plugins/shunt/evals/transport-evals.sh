@@ -89,7 +89,7 @@ unset SHUNT_BULK_READER_MODE_ID
 check "modeless-answer-fails" "1" "$rc" "an answer the mode never saw is an error"
 
 ( shunt_portal() { echo '{"text":"generic answer","mode":null}'; }
-  SHUNT_BULK_READER_MODE_ID="id-stale"
+  export SHUNT_BULK_READER_MODE_ID="id-stale"
   guard=$(shunt_invoke bulk-reader "$message_file" 2>&1 >/dev/null)
   case "$guard" in *"SHUNT_BULK_READER_MODE_ID"*"stale"*) exit 0 ;; *) exit 1 ;; esac ) \
   && rc=0 || rc=$?
