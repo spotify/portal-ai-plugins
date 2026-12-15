@@ -15,7 +15,6 @@ BENCHMARKS="$SCRIPT_DIR/benchmarks.json"
 PASSED=0
 FAILED=0
 TOTAL=0
-RUN_HOOKS=true
 RUN_BENCHMARK=false
 
 for arg in "$@"; do
