@@ -9,12 +9,12 @@ Use the Portal CLI search command as the source of truth:
 
 ```bash
 npx @spotify/portal-cli search --help
-npx @spotify/portal-cli search <query> --limit 10 --json
+npx @spotify/portal-cli search '<query>' --limit 10 --json
 ```
 
 ## Search workflow
 
-1. Use the user's wording as the initial query.
+1. Pass the user's wording as one literal argument. Escape embedded quotes for the active shell.
 2. Restrict the search with `--type software-catalog` or `--type techdocs` only when the request clearly targets one source.
 3. Return a shortlist rather than the raw result document.
 4. Preserve exact entity references, titles, locations, links, and result types.

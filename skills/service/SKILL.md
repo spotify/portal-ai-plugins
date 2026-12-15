@@ -15,10 +15,10 @@ Run help before relying on command flags:
 npx @spotify/portal-cli owner --help
 ```
 
-For a service name:
+Pass the service name or entity reference as one literal argument. Escape embedded quotes for the active shell.
 
 ```bash
-npx @spotify/portal-cli owner <service-name> --json
+npx @spotify/portal-cli owner '<service-name>' --json
 ```
 
 The result includes the canonical entity reference. If the user provided an entity reference, parse its kind, namespace, and name and pass the corresponding owner flags.
@@ -27,9 +27,9 @@ The result includes the canonical entity reference. If the user provided an enti
 
 | User need | Command |
 | --- | --- |
-| Owner, on-call, Slack, or runbook | `npx @spotify/portal-cli owner <service-name> --json` |
-| Build, deployment, runtime, or incidents | `npx @spotify/portal-cli service status <entity-ref> --json` |
-| Service documentation | `npx @spotify/portal-cli service docs <entity-ref> --json` |
+| Owner, on-call, Slack, or runbook | `npx @spotify/portal-cli owner '<service-name>' --json` |
+| Build, deployment, runtime, or incidents | `npx @spotify/portal-cli service status '<entity-ref>' --json` |
+| Service documentation | `npx @spotify/portal-cli service docs '<entity-ref>' --json` |
 | Complete service briefing | Run all available workflows above |
 
 Run `npx @spotify/portal-cli service --help` first because service workflows depend on the actions registered by the selected Portal instance.
